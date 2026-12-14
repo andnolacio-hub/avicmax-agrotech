@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b2d">
+<title>AVICMAX AgroTech</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--green:#123b2d;--green2:#1e5a43;--gold:#e6bd62;--bg:#f3f6f4;--ink:#17231d;--muted:#64736b;--white:#fff;--line:#e1e9e4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,var(--green),#205c43);color:#fff;padding:25px 18px 30px;border-radius:0 0 24px 24px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border-radius:15px;background:var(--gold);color:var(--green);display:grid;place-items:center;font-weight:900;font-size:25px}
+h1{font-size:23px;letter-spacing:1px;margin:0}header p{margin:5px 0 0;color:#dce9e1;font-size:13px}
+main{max-width:760px;margin:-12px auto 40px;padding:0 14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 5px 20px #153c2b0b}
+h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
+input{width:100%;padding:13px;border:1px solid #cfdad3;border-radius:11px;font-size:16px;background:#fff}
+button{border:0;border-radius:11px;padding:13px 15px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:var(--green2);color:white;width:100%;margin-top:14px}.secondary{background:#edf4ef;color:var(--green);width:100%;margin-top:9px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions button{margin:0}
+.hidden{display:none!important}.status{padding:11px 12px;border-radius:10px;background:#edf4ef;color:var(--green);font-size:13px;margin-top:12px;white-space:pre-wrap}
+.error{background:#fff0ef;color:#9d2e27}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{padding:14px;background:#f5f8f6;border:1px solid var(--line);border-radius:13px}.tile strong{display:block;font-size:20px;color:var(--green)}.tile span{font-size:12px;color:var(--muted)}
+.farm{padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:9px}.farm strong{display:block}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 25px}
+@media(min-width:600px){.tiles{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">A</div><div><h1>AVICMAX</h1><p>AGROTECH · Gestão inteligente rural</p></div></div></header>
+<main>
+<section id="auth" class="panel">
+<h2>Acesse sua conta</h2>
+<p class="muted">Entre com seu e-mail ou crie uma conta. Seus dados ficam associados ao seu usuário.</p>
+<label for="email">E-mail</label><input id="email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com">
+<label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha">
+<div class="actions" style="margin-top:14px">
+<button class="primary" style="margin:0" id="loginBtn">Entrar</button>
+<button class="secondary" style="margin:0" id="signupBtn">Criar conta</button>
+</div>
+<button class="secondary" id="resetBtn">Esqueci minha senha</button>
+<div id="authMsg" class="status hidden" role="status"></div>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="panel">
+<div class="topline"><div><h2>Olá! Bem-vindo à AVICMAX</h2><div id="userEmail" class="muted"></div></div><button id="logoutBtn" class="secondary" style="width:auto;margin:0">Sair</button></div>
+<p class="muted">Esta primeira versão conecta sua conta e consulta os registros existentes sem modificá-los.</p>
+<div class="tiles">
+<div class="tile"><strong id="farmCount">—</strong><span>Granjas encontradas</span></div>
+<div class="tile"><strong id="recordStatus">—</strong><span>Dados na nuvem</span></div>
+<div class="tile"><strong>Ativo</strong><span>Conta conectada</span></div>
+<div class="tile"><strong>Seguro</strong><span>Consulta sem alterações</span></div>
+</div>
+<div id="dataMsg" class="status">Consultando seus dados...</div>
+</div>
+<div class="panel"><h2>Suas granjas</h2><div id="farmsList" class="muted">Carregando...</div></div>
+<div class="panel"><h2>Próxima etapa</h2><p class="muted">Depois de confirmar que a AVICMAX está lendo os dados certos, vamos montar os módulos de lotes, produção, manejo, vendas, clientes, despesas e estoque, preservando o formato atual do banco.</p></div>
+</section>
+</main>
+<footer>AVICMAX AgroTech · Protótipo inicial</footer>
+<script>
+(() => {
+ const SUPABASE_URL = "https://qzfetgnvnnoibesdfwmc.supabase.co";
+ const SUPABASE_KEY = "sb_publishable_7YQb0kvAd6JDsvTwCQdmCw_VCFUM1qm";
+ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+ const $ = id => document.getElementById(id);
+ const showMsg = (el, msg, error=false) => { el.textContent=msg; el.classList.remove("hidden","error"); if(error) el.classList.add("error"); };
+ const setBusy = (busy) => ["loginBtn","signupBtn","resetBtn"].forEach(id=>$(id).disabled=busy);
+ async function showDashboard(user){
+   $("auth").classList.add("hidden"); $("dashboard").classList.remove("hidden");
+   $("userEmail").textContent=user.email || "Conta conectada";
+   await loadExistingData(user);
+ }
+ async function loadExistingData(user){
+   $("farmCount").textContent="—"; $("recordStatus").textContent="—";
+   $("farmsList").textContent="Consultando granjas...";
+   showMsg($("dataMsg"),"Consulta somente leitura. Nenhum dado será alterado.");
+   const {data: farms, error} = await client.from("farms").select("id,nome,created_at").eq("owner_id",user.id).order("created_at",{ascending:true});
+   if(error){
+     $("farmsList").textContent="Não foi possível consultar as granjas: "+error.message;
+     showMsg($("dataMsg"),"A conta entrou, mas a leitura da tabela farms precisa ser conferida nas permissões ou colunas: "+error.message,true);
+     return;
+   }
+   $("farmCount").textContent=String(farms.length);
+   if(!farms.length){$("farmsList").textContent="Nenhuma granja vinculada a esta conta."; $("recordStatus").textContent="Sem registros"; return;}
+   $("farmsList").innerHTML="";
+   let totalRows=0, errors=[];
+   for(const farm of farms){
+     const card=document.createElement("div");card.className="farm";
+     const name=document.createElement("strong");name.textContent=farm.nome || "Granja sem nome";
+     const id=document.createElement("div");id.className="muted";id.textContent="Identificação: "+farm.id;
+     card.append(name,id);$("farmsList").append(card);
+     const {data: rows,error: dataError}=await client.from("farm_data").select("farm_id,updated_at,data").eq("farm_id",farm.id);
+     if(dataError){errors.push(dataError.message);continue;}
+     totalRows += (rows||[]).length;
+   }
+   $("recordStatus").textContent=errors.length ? "Verificar" : (totalRows ? "Encontrados" : "Vazio");
+   showMsg($("dataMsg"),errors.length
+     ? "As granjas foram encontradas, mas a leitura de farm_data precisa ser conferida: "+[...new Set(errors)].join(" | ")
+     : "Leitura concluída. "+farms.length+" granja(s) e "+totalRows+" registro(s) de dados encontrados. Nada foi gravado, editado ou apagado.");
+ }
+ $("loginBtn").addEventListener("click",async()=>{
+   const email=$("email").value.trim(),password=$("password").value;
+   if(!email||!password){showMsg($("authMsg"),"Informe seu e-mail e sua senha.",true);return;}
+   setBusy(true);showMsg($("authMsg"),"Entrando...");
+   const {data,error}=await client.auth.signInWithPassword({email,password});setBusy(false);
+   if(error){showMsg($("authMsg"),error.message,true);return;} await showDashboard(data.user);
+ });
+ $("signupBtn").addEventListener("click",async()=>{
+   const email=$("email").value.trim(),password=$("password").value;
+   if(!email||password.length<6){showMsg($("authMsg"),"Informe um e-mail válido e uma senha com pelo menos 6 caracteres.",true);return;}
+   setBusy(true);showMsg($("authMsg"),"Criando sua conta...");
+   const {data,error}=await client.auth.signUp({email,password});setBusy(false);
+   if(error){showMsg($("authMsg"),error.message,true);return;}
+   showMsg($("authMsg"),data.session?"Conta criada. Acessando...":"Cadastro iniciado. Confira seu e-mail para confirmar a conta e depois entre.");
+   if(data.session) await showDashboard(data.user);
+ });
+ $("resetBtn").addEventListener("click",async()=>{
+   const email=$("email").value.trim();if(!email){showMsg($("authMsg"),"Digite seu e-mail primeiro.",true);return;}
+   const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+   showMsg($("authMsg"),error?error.message:"Se o e-mail estiver cadastrado, você receberá as instruções de recuperação.",!!error);
+ });
+ $("logoutBtn").addEventListener("click",async()=>{await client.auth.signOut();$("dashboard").classList.add("hidden");$("auth").classList.remove("hidden");});
+ client.auth.getSession().then(({data})=>{if(data.session)showDashboard(data.session.user);});
+ client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){$("dashboard").classList.add("hidden");$("auth").classList.remove("hidden");}});
+})();
+</script>
+</body>
+</html>
