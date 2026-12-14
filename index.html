@@ -1,245 +1,128 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123b2d">
-<title>AVICMAX AgroTech</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b2d"><title>AVICMAX AgroTech</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--green:#123b2d;--green2:#1e5a43;--gold:#e6bd62;--bg:#f3f6f4;--ink:#17231d;--muted:#64736b;--white:#fff;--line:#e1e9e4;--red:#a3342c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(135deg,#0d2d23,#205c43);color:#fff;padding:25px 18px 30px;border-radius:0 0 24px 24px}
-.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border-radius:15px;background:var(--gold);color:var(--green);display:grid;place-items:center;font-weight:900;font-size:25px}
-h1{font-size:23px;letter-spacing:1px;margin:0}header p{margin:5px 0 0;color:#dce9e1;font-size:13px}
-main{max-width:850px;margin:-12px auto 40px;padding:0 14px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 5px 20px #153c2b0b}
-h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
-label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #cfdad3;border-radius:11px;font-size:15px;background:#fff;color:var(--ink)}
-textarea{min-height:76px;resize:vertical}
-button{border:0;border-radius:11px;padding:13px 15px;font-size:14px;font-weight:700;cursor:pointer}
-button:disabled{opacity:.55;cursor:not-allowed}.primary{background:var(--green2);color:white;width:100%;margin-top:14px}.secondary{background:#edf4ef;color:var(--green);width:100%;margin-top:9px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions button{margin:0}
-.hidden{display:none!important}.status{padding:11px 12px;border-radius:10px;background:#edf4ef;color:var(--green);font-size:13px;margin-top:12px;white-space:pre-wrap}
-.error{background:#fff0ef;color:#9d2e27}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tile{padding:14px;background:#f5f8f6;border:1px solid var(--line);border-radius:13px}.tile strong{display:block;font-size:20px;color:var(--green)}.tile span{font-size:12px;color:var(--muted)}
-.farm{padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:9px}.farm strong{display:block}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.module{background:#f5f8f6;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--ink);min-height:105px}
-.module .emoji{font-size:24px;display:block;margin-bottom:7px}.module small{display:block;color:var(--muted);font-weight:400;line-height:1.35;margin-top:4px}
-.back{width:auto;margin:0 0 12px;background:#edf4ef;color:var(--green)}
-.checkrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.checkrow input{width:19px;height:19px;margin:1px 0 0;flex:0 0 auto}
-.note{border-left:4px solid var(--gold);background:#fff9e9;padding:12px;border-radius:8px;font-size:13px;line-height:1.5}
-.danger{border-left-color:var(--red);background:#fff3f1}
-.smallbtn{padding:9px 11px;font-size:13px;margin-top:8px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 25px}
-@media(min-width:600px){.tiles{grid-template-columns:repeat(4,1fr)}.module-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style>
-</head>
+:root{--g:#123b2d;--g2:#1e5a43;--gold:#e6bd62;--bg:#f3f6f4;--ink:#17231d;--muted:#64736b;--line:#e1e9e4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,Arial}header{background:linear-gradient(135deg,#0d2d23,#205c43);color:white;padding:24px 18px;border-radius:0 0 22px 22px}.brand{display:flex;gap:12px;align-items:center}.mark{background:var(--gold);color:var(--g);border-radius:14px;padding:9px 15px;font-size:24px;font-weight:900}h1{font-size:23px;margin:0}header p{margin:4px 0;color:#dce9e1;font-size:13px}main{max-width:900px;margin:-10px auto 30px;padding:0 13px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin:13px 0;box-shadow:0 5px 20px #153c2b0b}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.5}label{display:block;font-size:13px;font-weight:650;margin:11px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cfdad3;border-radius:10px;font-size:15px;background:white}textarea{min-height:65px}button{border:0;border-radius:10px;padding:12px 14px;font-weight:700;font-size:14px;cursor:pointer}.primary{background:var(--g2);color:white;width:100%;margin-top:12px}.secondary{background:#edf4ef;color:var(--g);width:100%;margin-top:8px}.actions,.tiles,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.actions button{margin:0}.tile,.stat{background:#f5f8f6;border:1px solid var(--line);border-radius:12px;padding:12px}.tile strong,.stat strong{display:block;font-size:21px;color:var(--g)}.tile span,.stat span{font-size:12px;color:var(--muted)}.module{background:#f5f8f6;border:1px solid var(--line);border-radius:13px;padding:15px;text-align:left;min-height:100px;color:var(--ink);width:100%}.module b{display:block;margin-top:5px}.module small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.emoji{font-size:23px}.hidden{display:none!important}.status{background:#edf4ef;color:var(--g);padding:11px;border-radius:9px;font-size:13px;margin-top:10px;white-space:pre-wrap}.error{background:#fff0ef;color:#9d2e27}.farm{padding:11px;border:1px solid var(--line);border-radius:11px;margin-top:8px}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}.back{background:#edf4ef;color:var(--g);margin-bottom:8px}.checkrow{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.checkrow input{width:19px;margin-top:2px}.note{background:#fff9e9;border-left:4px solid var(--gold);padding:11px;border-radius:8px;font-size:13px;line-height:1.5}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+@media(min-width:650px){.tiles{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head>
 <body>
 <header><div class="brand"><div class="mark">A</div><div><h1>AVICMAX</h1><p>AGROTECH · Gestão inteligente rural</p></div></div></header>
 <main>
-<section id="auth" class="panel">
-<h2>Acesse sua conta</h2>
-<p class="muted">Entre com seu e-mail ou crie uma conta. Seus dados ficam associados ao seu usuário.</p>
-<label for="email">E-mail</label><input id="email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com">
-<label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha">
-<div class="actions" style="margin-top:14px">
-<button class="primary" style="margin:0" id="loginBtn">Entrar</button>
-<button class="secondary" style="margin:0" id="signupBtn">Criar conta</button>
-</div>
-<button class="secondary" id="resetBtn">Esqueci minha senha</button>
-<div id="authMsg" class="status hidden" role="status"></div>
+<section id="auth" class="panel"><h2>Acesse sua conta</h2><p class="muted">Entre com seu e-mail e senha cadastrados.</p>
+<label>E-mail</label><input id="email" type="email" autocomplete="email">
+<label>Senha</label><input id="password" type="password" autocomplete="current-password">
+<div class="actions" style="margin-top:12px"><button id="login" class="primary">Entrar</button><button id="signup" class="secondary">Criar conta</button></div>
+<button id="reset" class="secondary">Esqueci minha senha</button><div id="authMsg" class="status hidden"></div></section>
+<section id="app" class="hidden">
+<div class="panel"><div class="topline"><div><h2>Olá! Bem-vindo à AVICMAX</h2><div id="userEmail" class="muted"></div></div><button id="logout" class="secondary" style="width:auto">Sair</button></div>
+<div class="tiles"><div class="tile"><strong id="farmCount">—</strong><span>Granjas</span></div><div class="tile"><strong id="cloudStatus">—</strong><span>Dados na nuvem</span></div><div class="tile"><strong>Ativo</strong><span>Conta conectada</span></div><div class="tile"><strong>Preservado</strong><span>Dados existentes</span></div></div><div id="dataMsg" class="status">Carregando...</div></div>
+<div class="panel"><h2>Suas granjas</h2><div id="farmList" class="muted"></div></div>
+<div id="home" class="panel"><h2>Gestão da granja</h2><div class="grid">
+<button class="module" id="openEggs"><span class="emoji">🥚</span><b>Produção e Gestão de Ovos</b><small>Coleta, classificação, estoque, vendas e indicadores.</small></button>
+<button class="module" id="openHealth"><span class="emoji">🐔 🛡️</span><b>Saúde e Biossegurança</b><small>Alimentação, água, cama, limpeza e prevenção.</small></button></div></div>
+<section id="eggs" class="hidden"><button class="back" id="backEggs">← Voltar ao painel</button>
+<div class="panel"><h2>🥚 Produção e Gestão de Ovos</h2><p class="muted">Os registros novos são adicionados ao JSON já existente em farm_data. As demais informações são preservadas.</p><div class="tiles">
+<div class="stat"><strong id="goodTotal">—</strong><span>Ovos bons registrados</span></div><div class="stat"><strong id="badTotal">—</strong><span>Ovos com defeito</span></div><div class="stat"><strong id="soldTotal">—</strong><span>Ovos vendidos</span></div><div class="stat"><strong id="availableTotal">—</strong><span>Saldo estimado</span></div></div><div id="eggMsg" class="status">Carregando produção...</div></div>
+<div class="panel"><h2>Registrar coleta e produção diária</h2>
+<label>Data da coleta</label><input id="prodDate" type="date">
+<label>Lote</label><select id="lotSelect"></select>
+<div class="grid"><div><label>Ovos bons</label><input id="goodEggs" type="number" min="0" step="1" placeholder="Ex.: 270"></div><div><label>Ovos com defeito</label><input id="badEggs" type="number" min="0" step="1" placeholder="Ex.: 5"></div><div><label>Ração consumida (kg)</label><input id="feedKg" type="number" min="0" step="0.1" placeholder="Ex.: 32,5"></div><div><label>Mortalidade</label><input id="mortality" type="number" min="0" step="1" value="0"></div></div>
+<label>Observações</label><textarea id="prodNotes" placeholder="Observações da coleta, qualidade, ocorrência..."></textarea>
+<button id="saveProduction" class="primary">Salvar produção na nuvem</button><div class="small">Será criado um novo registro diário; os registros anteriores não serão substituídos.</div></div>
+<div class="panel"><h2>Registrar venda de ovos</h2>
+<label>Data da venda</label><input id="saleDate" type="date">
+<label>Cliente</label><select id="clientSelect"></select>
+<div class="grid"><div><label>Quantidade de cartelas</label><input id="saleQty" type="number" min="1" step="1" value="1"></div><div><label>Ovos por cartela</label><select id="saleUnit"><option value="6">6 ovos</option><option value="12">12 ovos</option><option value="30" selected>30 ovos</option></select></div><div><label>Preço por cartela (R$)</label><input id="salePrice" type="number" min="0" step="0.01" placeholder="Ex.: 21,00"></div><div><label>Pagamento</label><select id="salePayment"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>A Prazo / Fiado</option></select></div></div>
+<button id="saveSale" class="primary">Salvar venda na nuvem</button><div class="small">A venda será acrescentada à lista existente e o saldo de ovos será recalculado.</div></div>
+<div class="panel"><h2>Histórico de produção</h2><div id="productionHistory" class="muted"></div></div>
+<div class="panel"><h2>Histórico de vendas</h2><div id="salesHistory" class="muted"></div></div>
 </section>
-
-<section id="dashboard" class="hidden">
-<div class="panel">
-<div class="topline"><div><h2>Olá! Bem-vindo à AVICMAX</h2><div id="userEmail" class="muted"></div></div><button id="logoutBtn" class="secondary" style="width:auto;margin:0">Sair</button></div>
-<p class="muted">Seus registros existentes são consultados sem alterações. O módulo de biossegurança abaixo salva os checklists somente neste aparelho nesta versão.</p>
-<div class="tiles">
-<div class="tile"><strong id="farmCount">—</strong><span>Granjas encontradas</span></div>
-<div class="tile"><strong id="recordStatus">—</strong><span>Dados na nuvem</span></div>
-<div class="tile"><strong>Ativo</strong><span>Conta conectada</span></div>
-<div class="tile"><strong>Seguro</strong><span>Consulta sem alterações</span></div>
-</div>
-<div id="dataMsg" class="status">Consultando seus dados...</div>
-</div>
-<div class="panel"><h2>Suas granjas</h2><div id="farmsList" class="muted">Carregando...</div></div>
-
-<div id="homeModules" class="panel">
-<h2>Gestão da granja</h2>
-<p class="muted">Acesse o módulo de prevenção sanitária e acompanhe a rotina de cuidados das aves.</p>
-<button id="openHealth" class="module" style="width:100%;background:linear-gradient(120deg,#edf5ef,#f8f5e9);">
-<span class="emoji">🐔 🛡️</span><strong>Saúde e Biossegurança</strong>
-<small>Alimentação, água, cama, pedilúvio, limpeza, vacinação e inspeção diária.</small>
-</button>
-</div>
-
-<section id="health" class="hidden">
-<button id="backHome" class="back">← Voltar ao painel</button>
-<div class="panel">
-<div class="topline"><div><h2>Saúde e Biossegurança</h2><div class="muted">Rotina preventiva para proteger o lote.</div></div><span style="font-size:30px">🐔</span></div>
-<div class="note">Use este módulo como checklist de manejo. Produtos, diluições, vacinação e tratamentos devem seguir o rótulo, o programa sanitário da granja e a orientação do médico-veterinário.</div>
-</div>
-<div class="panel">
-<h2>Checklist diário</h2>
-<p class="muted">Marque os itens realizados. O registro fica salvo neste navegador e aparelho.</p>
-<div id="dailyChecklist"></div>
-<div class="topline" style="margin-top:12px"><span id="dailyProgress" class="muted">0 de 9 concluídos</span><button id="resetChecklist" class="smallbtn secondary" style="width:auto;margin:0">Limpar marcações</button></div>
-<div id="checkMsg" class="status">As marcações ainda não foram salvas hoje.</div>
-</div>
-<div class="panel">
-<h2>Guias de cuidados</h2>
-<div class="module-grid">
-<button class="module guide" data-guide="feed"><span class="emoji">🌽</span><strong>Alimentação</strong><small>Ração e armazenamento</small></button>
-<button class="module guide" data-guide="water"><span class="emoji">💧</span><strong>Água</strong><small>Qualidade e bebedouros</small></button>
-<button class="module guide" data-guide="litter"><span class="emoji">🌾</span><strong>Cama do aviário</strong><small>Umidade e manejo</small></button>
-<button class="module guide" data-guide="clean"><span class="emoji">🧽</span><strong>Limpeza</strong><small>Higienização e desinfecção</small></button>
-<button class="module guide" data-guide="boots"><span class="emoji">🥾</span><strong>Pés e pedilúvio</strong><small>Controle de entrada</small></button>
-<button class="module guide" data-guide="health"><span class="emoji">🩺</span><strong>Saúde das aves</strong><small>Sinais de alerta</small></button>
-<button class="module guide" data-guide="vaccines"><span class="emoji">💉</span><strong>Vacinação</strong><small>Calendário sanitário</small></button>
-<button class="module guide" data-guide="schedule"><span class="emoji">📅</span><strong>Rotina e prazos</strong><small>Frequência de inspeções</small></button>
-</div>
-</div>
-<div class="panel" id="guidePanel">
-<h2 id="guideTitle">Selecione um guia</h2><div id="guideBody" class="muted">Toque em uma das áreas acima para consultar as orientações.</div>
-</div>
-<div class="panel">
-<h2>Registro de ocorrência</h2>
-<p class="muted">Anote alterações observadas no lote para acompanhar e apresentar ao responsável técnico.</p>
-<label for="occurrenceType">Tipo de ocorrência</label>
-<select id="occurrenceType"><option>Suspeita de doença</option><option>Queda no consumo de água</option><option>Queda no consumo de ração</option><option>Aumento de mortalidade</option><option>Problema na cama</option><option>Falha de limpeza ou biossegurança</option><option>Outro</option></select>
-<label for="occurrenceNotes">Descrição</label><textarea id="occurrenceNotes" placeholder="Descreva o que observou, quantidade de aves afetadas e horário..."></textarea>
-<button id="saveOccurrence" class="primary">Salvar ocorrência neste aparelho</button>
-<div id="occurrenceMsg" class="status hidden"></div>
-<div id="occurrenceList" class="muted" style="margin-top:12px"></div>
-</div>
-</section>
-</section>
-</main>
-<footer>AVICMAX AgroTech · Gestão e prevenção sanitária</footer>
+<section id="health" class="hidden"><button class="back" id="backHealth">← Voltar ao painel</button><div class="panel"><h2>Saúde e Biossegurança</h2><div class="note">Checklist local deste aparelho. Produtos, diluições, vacinação e tratamentos devem seguir o rótulo e a orientação veterinária.</div><h3 style="margin-top:14px">Checklist diário</h3><div id="checklist"></div><div id="checkMsg" class="status">As marcações ficam salvas neste aparelho.</div></div>
+<div class="panel"><h2>Cuidados essenciais</h2><h3>Alimentação e água</h3><p class="muted">Confira diariamente qualidade, cheiro, armazenamento e disponibilidade de ração e água. Mantenha reservatórios tampados e bebedouros limpos.</p><h3>Cama do aviário</h3><p class="muted">Inspecione diariamente, retire pontos molhados e investigue vazamentos e ventilação inadequada.</p><h3>Limpeza e desinfecção</h3><p class="muted">Remova matéria orgânica antes de desinfetar. Siga diluição, tempo de contato e proteção indicados no rótulo. Nunca misture produtos.</p><h3>Pés e pedilúvio</h3><p class="muted">Retire sujeira das botas antes da desinfecção, use calçados exclusivos e troque a solução quando suja ou fora da especificação do fabricante.</p><h3>Saúde e vacinação</h3><p class="muted">Observe apetite, comportamento, respiração, postura e mortalidade. Programa vacinal e tratamentos devem ser definidos por médico-veterinário.</p></div></section>
+</section></main><footer>AVICMAX AgroTech · Gestão e prevenção sanitária</footer>
 <script>
-(() => {
- const SUPABASE_URL = "https://qzfetgnvnnoibesdfwmc.supabase.co";
- const SUPABASE_KEY = "sb_publishable_7YQb0kvAd6JDsvTwCQdmCw_VCFUM1qm";
- const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
- const $ = id => document.getElementById(id);
- const showMsg = (el, msg, error=false) => { el.textContent=msg; el.classList.remove("hidden","error"); if(error) el.classList.add("error"); };
- const setBusy = busy => ["loginBtn","signupBtn","resetBtn"].forEach(id=>$(id).disabled=busy);
- let activeUserKey = "guest";
- const todayKey = () => new Date().toLocaleDateString("en-CA");
- const storageKey = suffix => "avicmax_"+activeUserKey+"_"+suffix;
- const dailyTasks = [
-  "Conferir se todas as aves têm água limpa e disponível.",
-  "Verificar funcionamento e limpeza dos bebedouros.",
-  "Conferir ração, cheiro, aparência e armazenamento.",
-  "Verificar comedouros e evitar desperdício/contaminação.",
-  "Inspecionar a cama e retirar pontos molhados ou empastados.",
-  "Conferir ventilação, temperatura e condições do galpão.",
-  "Limpar a sujeira das botas e verificar o pedilúvio.",
-  "Observar comportamento, apetite, respiração e aparência das aves.",
-  "Registrar mortalidade, produção e qualquer alteração."
- ];
- const guides = {
- feed:["Alimentação","<p><b>Todos os dias:</b> confira a aparência e o cheiro da ração, a disponibilidade nos comedouros e sinais de mofo, umidade ou pragas.</p><ul><li>Armazene em local seco, ventilado, protegido de roedores e aves silvestres.</li><li>Use primeiro os lotes mais antigos, respeitando validade e identificação.</li><li>Não ofereça ração mofada, úmida ou com odor alterado.</li><li>Acompanhe consumo por lote; queda repentina pode indicar problema de água, ambiente ou saúde.</li></ul>"],
- water:["Água","<p><b>Todos os dias:</b> confira disponibilidade, aspecto, cheiro, vazamentos e funcionamento dos bebedouros.</p><ul><li>Limpe bebedouros e reservatórios conforme a rotina definida e sempre que houver sujeira ou biofilme.</li><li>Mantenha caixas e reservatórios tampados.</li><li>Faça análise da qualidade da água periodicamente, conforme orientação técnica e realidade local.</li><li>Não misture produtos na água sem orientação técnica e compatibilidade confirmada.</li></ul>"],
- litter:["Cama do aviário","<p><b>Inspeção diária:</b> caminhe pelo galpão e procure pontos úmidos, empastados, com crostas ou odor forte de amônia.</p><ul><li>Retire e substitua os pontos molhados e empastados; investigue vazamentos e problemas de ventilação.</li><li>Mantenha a cama solta e seca, com material apropriado e profundidade adequada ao sistema.</li><li>Evite jogar desinfetante ou solução de pedilúvio sobre a cama com as aves presentes.</li><li>A troca total e eventual reutilização dependem do sistema, avaliação sanitária e orientação do responsável técnico; não existe prazo único para todos os aviários.</li></ul>"],
- clean:["Limpeza e desinfecção","<p><b>Ordem correta:</b> retirar aves quando aplicável, remover cama e matéria orgânica, lavar, enxaguar quando indicado, deixar secar e só então desinfetar conforme o rótulo.</p><ul><li>A matéria orgânica reduz a ação de muitos desinfetantes.</li><li>Respeite concentração, tempo de contato, temperatura e necessidade de enxágue indicados pelo fabricante.</li><li>Use somente produto autorizado/indicado para instalações avícolas e para a finalidade pretendida.</li><li>Nunca misture produtos químicos. Respeite proteção individual, ventilação e período de reentrada.</li><li>Faça limpeza completa entre lotes e registre data, produto, diluição e responsável.</li></ul>"],
- boots:["Higiene dos pés e pedilúvio","<p>Calçados podem transportar agentes infecciosos entre áreas e galpões. Adote botas exclusivas para cada unidade ou setor.</p><ol><li>Retire barro, fezes e sujeira visível da bota antes da desinfecção.</li><li>Use pedilúvio limpo, na concentração e pelo tempo de contato indicados no rótulo.</li><li>Troque a solução quando estiver suja, diluída ou fora das condições do fabricante; registre a troca.</li><li>Controle visitantes, restrinja acesso e mantenha roupa e calçado de uso exclusivo.</li></ol><div class='note danger'>Não existe intervalo universal para trocar a solução: siga o rótulo e troque antes se houver contaminação. Não despeje a solução usada na cama ou perto das aves.</div>"],
- health:["Saúde e observação das aves","<p>Observe diariamente o lote e compare com o comportamento habitual.</p><ul><li>Fique atento a apatia, isolamento, falta de apetite, queda de postura, diarreia, tosse, espirros, dificuldade respiratória ou aumento de mortalidade.</li><li>Registre data, lote, quantidade de aves afetadas e sinais observados.</li><li>Separe o manejo de aves doentes conforme orientação veterinária e reforce a biossegurança.</li><li>Procure imediatamente um médico-veterinário diante de mortalidade incomum, sinais graves ou suspeita de doença contagiosa.</li></ul><div class='note danger'>Não medique nem use antibióticos por conta própria. Suspeitas de doenças de notificação obrigatória devem ser comunicadas ao Serviço Veterinário Oficial.</div>"],
- vaccines:["Vacinação e calendário sanitário","<p>O programa vacinal deve ser elaborado para a região, sistema de criação, origem das aves e riscos sanitários, sob orientação de médico-veterinário.</p><ul><li>Registre vacina, fabricante, lote, validade, data, dose, via de aplicação e responsável.</li><li>Respeite conservação, transporte, preparo e uso após abertura conforme bula.</li><li>Não copie calendário de outra granja sem avaliação técnica.</li><li>Registre reforços e mantenha comprovantes.</li></ul>"],
- schedule:["Frequências de inspeção e prazos","<ul><li><b>Diariamente:</b> água, ração, aves, cama, ventilação, mortalidade e pedilúvio.</li><li><b>Conforme necessidade e rotina:</b> limpeza de bebedouros/comedouros, retirada de cama molhada e reposição da solução do pedilúvio quando suja ou fora da especificação.</li><li><b>Periodicamente:</b> análise da água, revisão de instalações, controle de pragas e avaliação do programa sanitário.</li><li><b>Entre lotes:</b> limpeza e desinfecção completas, secagem e vazio sanitário conforme orientação técnica.</li></ul><div class='note'>Os prazos exatos variam conforme o produto, o tipo de instalação, a pressão de infecção e o sistema de produção. Registre a rotina definida pelo responsável técnico.</div>"]
- };
- function renderChecklist(){
-  const saved = JSON.parse(localStorage.getItem(storageKey("daily_"+todayKey()))||"[]");
-  $("dailyChecklist").innerHTML="";
-  dailyTasks.forEach((task,i)=>{
-   const row=document.createElement("label");row.className="checkrow";
-   const cb=document.createElement("input");cb.type="checkbox";cb.checked=saved.includes(i);
-   cb.addEventListener("change",()=>{let current=JSON.parse(localStorage.getItem(storageKey("daily_"+todayKey()))||"[]");current=cb.checked?[...new Set([...current,i])]:current.filter(x=>x!==i);localStorage.setItem(storageKey("daily_"+todayKey()),JSON.stringify(current));updateProgress(current);});
-   const span=document.createElement("span");span.textContent=task;row.append(cb,span);$("dailyChecklist").append(row);
-  });
-  updateProgress(saved);
- }
- function updateProgress(saved){$("dailyProgress").textContent=saved.length+" de "+dailyTasks.length+" concluídos hoje";showMsg($("checkMsg"),saved.length===dailyTasks.length?"Checklist diário concluído.":"Progresso salvo neste aparelho.");}
- function showGuide(key){const g=guides[key];if(!g)return;$("guideTitle").textContent=g[0];$("guideBody").innerHTML=g[1];$("guidePanel").scrollIntoView({behavior:"smooth",block:"start"});}
- function renderOccurrences(){
-  const arr=JSON.parse(localStorage.getItem(storageKey("occurrences"))||"[]");
-  $("occurrenceList").innerHTML="";
-  if(!arr.length){$("occurrenceList").textContent="Nenhuma ocorrência registrada neste aparelho.";return;}
-  arr.slice().reverse().forEach(item=>{const div=document.createElement("div");div.className="farm";const strong=document.createElement("strong");strong.textContent=item.type;const p=document.createElement("div");p.className="muted";p.textContent=item.date+" · "+item.notes;div.append(strong,p);$("occurrenceList").append(div);});
- }
- async function showDashboard(user){
-   activeUserKey = (user.id||"user").replace(/[^a-zA-Z0-9_-]/g,"");
-   $("auth").classList.add("hidden"); $("dashboard").classList.remove("hidden");
-   $("userEmail").textContent=user.email || "Conta conectada";
-   await loadExistingData(user);
-   renderChecklist();renderOccurrences();
- }
- async function loadExistingData(user){
-   $("farmCount").textContent="—"; $("recordStatus").textContent="—";
-   $("farmsList").textContent="Consultando granjas...";
-   showMsg($("dataMsg"),"Consulta somente leitura. Nenhum dado será alterado.");
-   const {data: farms, error} = await client.from("farms").select("id,nome,created_at").eq("owner_id",user.id).order("created_at",{ascending:true});
-   if(error){
-     $("farmsList").textContent="Não foi possível consultar as granjas: "+error.message;
-     showMsg($("dataMsg"),"A conta entrou, mas a leitura da tabela farms precisa ser conferida nas permissões ou colunas: "+error.message,true);return;
-   }
-   $("farmCount").textContent=String(farms.length);
-   if(!farms.length){$("farmsList").textContent="Nenhuma granja vinculada a esta conta."; $("recordStatus").textContent="Sem registros"; return;}
-   $("farmsList").innerHTML="";
-   let totalRows=0, errors=[];
-   for(const farm of farms){
-     const card=document.createElement("div");card.className="farm";
-     const name=document.createElement("strong");name.textContent=farm.nome || "Granja sem nome";
-     const id=document.createElement("div");id.className="muted";id.textContent="Identificação: "+farm.id;
-     card.append(name,id);$("farmsList").append(card);
-     const {data: rows,error: dataError}=await client.from("farm_data").select("farm_id,updated_at,data").eq("farm_id",farm.id);
-     if(dataError){errors.push(dataError.message);continue;} totalRows += (rows||[]).length;
-   }
-   $("recordStatus").textContent=errors.length ? "Verificar" : (totalRows ? "Encontrados" : "Vazio");
-   showMsg($("dataMsg"),errors.length
-     ? "As granjas foram encontradas, mas a leitura de farm_data precisa ser conferida: "+[...new Set(errors)].join(" | ")
-     : "Leitura concluída. "+farms.length+" granja(s) e "+totalRows+" registro(s) de dados encontrados. Nada foi gravado, editado ou apagado.");
- }
- $("loginBtn").addEventListener("click",async()=>{
-   const email=$("email").value.trim(),password=$("password").value;
-   if(!email||!password){showMsg($("authMsg"),"Informe seu e-mail e sua senha.",true);return;}
-   setBusy(true);showMsg($("authMsg"),"Entrando...");
-   const {data,error}=await client.auth.signInWithPassword({email,password});setBusy(false);
-   if(error){showMsg($("authMsg"),error.message,true);return;} await showDashboard(data.user);
- });
- $("signupBtn").addEventListener("click",async()=>{
-   const email=$("email").value.trim(),password=$("password").value;
-   if(!email||password.length<6){showMsg($("authMsg"),"Informe um e-mail válido e uma senha com pelo menos 6 caracteres.",true);return;}
-   setBusy(true);showMsg($("authMsg"),"Criando sua conta...");
-   const {data,error}=await client.auth.signUp({email,password});setBusy(false);
-   if(error){showMsg($("authMsg"),error.message,true);return;}
-   showMsg($("authMsg"),data.session?"Conta criada. Acessando...":"Cadastro iniciado. Confira seu e-mail para confirmar a conta e depois entre.");
-   if(data.session) await showDashboard(data.user);
- });
- $("resetBtn").addEventListener("click",async()=>{
-   const email=$("email").value.trim();if(!email){showMsg($("authMsg"),"Digite seu e-mail primeiro.",true);return;}
-   const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
-   showMsg($("authMsg"),error?error.message:"Se o e-mail estiver cadastrado, você receberá as instruções de recuperação.",!!error);
- });
- $("logoutBtn").addEventListener("click",async()=>{await client.auth.signOut();$("dashboard").classList.add("hidden");$("auth").classList.remove("hidden");});
- $("openHealth").addEventListener("click",()=>{$("homeModules").classList.add("hidden");$("health").classList.remove("hidden");renderChecklist();renderOccurrences();});
- $("backHome").addEventListener("click",()=>{$("health").classList.add("hidden");$("homeModules").classList.remove("hidden");});
- document.querySelectorAll(".guide").forEach(btn=>btn.addEventListener("click",()=>showGuide(btn.dataset.guide)));
- $("resetChecklist").addEventListener("click",()=>{if(confirm("Deseja limpar as marcações do checklist de hoje?")){localStorage.removeItem(storageKey("daily_"+todayKey()));renderChecklist();}});
- $("saveOccurrence").addEventListener("click",()=>{
-  const notes=$("occurrenceNotes").value.trim();if(!notes){showMsg($("occurrenceMsg"),"Descreva a ocorrência antes de salvar.",true);return;}
-  const arr=JSON.parse(localStorage.getItem(storageKey("occurrences"))||"[]");
-  arr.push({type:$("occurrenceType").value,notes,date:new Date().toLocaleString("pt-BR")});
-  localStorage.setItem(storageKey("occurrences"),JSON.stringify(arr));$("occurrenceNotes").value="";
-  showMsg($("occurrenceMsg"),"Ocorrência salva neste aparelho.");renderOccurrences();
- });
- client.auth.getSession().then(({data})=>{if(data.session)showDashboard(data.session.user);});
- client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){$("dashboard").classList.add("hidden");$("auth").classList.remove("hidden");}});
+(()=>{
+const URL="https://qzfetgnvnnoibesdfwmc.supabase.co",KEY="sb_publishable_7YQb0kvAd6JDsvTwCQdmCw_VCFUM1qm",db=window.supabase.createClient(URL,KEY);
+const $=id=>document.getElementById(id);let user=null,farm=null,record=null,appData=null,locked=false;
+const msg=(id,s,err=false)=>{$(id).textContent=s;$(id).className="status"+(err?" error":"");};
+const iso=()=>new Date().toISOString().slice(0,10);
+$("prodDate").value=iso();$("saleDate").value=iso();
+function show(section){["home","eggs","health"].forEach(x=>$(x).classList.toggle("hidden",x!==section));}
+function arr(k){return Array.isArray(appData?.[k])?appData[k]:[]}
+function totals(){
+const good=arr("registrosDiarios").reduce((s,x)=>s+(Number(x.ovosBons)||0),0);
+const bad=arr("registrosDiarios").reduce((s,x)=>s+(Number(x.ovosDefeito)||0),0);
+const sold=arr("vendas").reduce((s,x)=>s+(Number(x.totalOvos)||((Number(x.qtd)||0)*(x.unidade==="cartela"?30:1))),0);
+$("goodTotal").textContent=good;$("badTotal").textContent=bad;$("soldTotal").textContent=sold;$("availableTotal").textContent=good-sold;
+$("productionHistory").innerHTML="";arr("registrosDiarios").slice().sort((a,b)=>(b.data||"").localeCompare(a.data||"")).forEach(x=>{let d=document.createElement("div");d.className="farm";d.textContent=`${x.data||"Sem data"} · ${x.ovosBons||0} bons · ${x.ovosDefeito||0} defeito · ${x.racaoKg||0} kg ração`; $("productionHistory").append(d)});
+$("salesHistory").innerHTML="";arr("vendas").slice().sort((a,b)=>(b.data||"").localeCompare(a.data||"")).forEach(x=>{let d=document.createElement("div");d.className="farm";d.textContent=`${x.data||"Sem data"} · ${x.qtd||0} cartela(s) · ${x.totalOvos||0} ovos · R$ ${Number(x.valorTotal||0).toFixed(2)} · ${x.status||""}`;$("salesHistory").append(d)});
+}
+function fillSelectors(){
+$("lotSelect").innerHTML="";arr("lotes").forEach(l=>{let o=document.createElement("option");o.value=l.id;o.textContent=l.nome||("Lote "+l.id);$("lotSelect").append(o)});
+$("clientSelect").innerHTML="";arr("clientes").forEach(c=>{let o=document.createElement("option");o.value=c.id;o.textContent=c.nome;$("clientSelect").append(o)});
+$("clientSelect").addEventListener("change",setClientPrice);setClientPrice();
+}
+function setClientPrice(){let c=arr("clientes").find(x=>String(x.id)===$("clientSelect").value);if(c&&c.precoPadrao!=null)$("salePrice").value=c.precoPadrao;}
+async function persistData(){
+if(locked)throw new Error("Aguarde a operação anterior.");locked=true;
+try{
+const {data:rows,error:rerr}=await db.from("farm_data").select("farm_id,data").eq("farm_id",farm.id);
+if(rerr)throw rerr;if(!rows||rows.length!==1)throw new Error("Não foi possível confirmar um único registro farm_data para esta granja. Nenhum dado foi alterado.");
+const latest=rows[0].data||{};const merged={...latest};
+for(const key of ["lotes","vendas","estoque","manejos","clientes","despesas","registrosDiarios"])if(Array.isArray(latest[key]))merged[key]=latest[key];
+const {error}=await db.from("farm_data").update({data:merged}).eq("farm_id",farm.id);
+if(error)throw error;appData=merged;
+}finally{locked=false;}
+}
+async function updateCloud(mutator){
+if(locked)return;locked=true;
+try{
+const {data:rows,error}=await db.from("farm_data").select("farm_id,data").eq("farm_id",farm.id);
+if(error)throw error;if(!rows||rows.length!==1)throw new Error("Não foi possível confirmar um único registro de dados. Nenhuma alteração foi feita.");
+const latest=rows[0].data||{};const next={...latest};mutator(next);
+const {error:saveErr}=await db.from("farm_data").update({data:next}).eq("farm_id",farm.id);
+if(saveErr)throw saveErr;appData=next;totals();msg("eggMsg","Dados salvos na nuvem. Os demais registros foram preservados.");
+}catch(e){msg("eggMsg","Não foi possível salvar: "+(e.message||e),true)}finally{locked=false;}
+}
+async function load(userData){
+user=userData;$("auth").classList.add("hidden");$("app").classList.remove("hidden");$("userEmail").textContent=user.email||"Conta conectada";msg("dataMsg","Consultando granjas...");
+const {data:farms,error}=await db.from("farms").select("id,nome,created_at").eq("owner_id",user.id).order("created_at",{ascending:true});
+if(error){msg("dataMsg","Erro ao consultar granjas: "+error.message,true);return}
+$("farmCount").textContent=farms.length;$("farmList").innerHTML="";
+if(!farms.length){$("farmList").textContent="Nenhuma granja vinculada.";return}
+farm=farms[0];farms.forEach(f=>{let d=document.createElement("div");d.className="farm";d.textContent=f.nome||"Granja";$("farmList").append(d)});
+const {data:rows,error:e}=await db.from("farm_data").select("farm_id,data").eq("farm_id",farm.id);
+if(e){msg("dataMsg","Erro na leitura dos dados: "+e.message,true);return}
+if(!rows||rows.length!==1){msg("dataMsg",`Encontrados ${rows?.length||0} registros farm_data. Para evitar sobrescrever dados, o módulo de gravação ficará bloqueado até conferir a estrutura.`,true);$("cloudStatus").textContent="Verificar";return}
+record=rows[0];appData=record.data||{};$("cloudStatus").textContent="Encontrados";msg("dataMsg","Leitura concluída. Dados existentes carregados sem alterações.");fillSelectors();totals();show("home");
+}
+$("login").onclick=async()=>{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)msg("authMsg",error.message,true);else await load(data.user)};
+$("signup").onclick=async()=>{const {data,error}=await db.auth.signUp({email:$("email").value.trim(),password:$("password").value});if(error)msg("authMsg",error.message,true);else msg("authMsg",data.session?"Conta criada.":"Confira seu e-mail para confirmar a conta.")};
+$("reset").onclick=async()=>{const {error}=await db.auth.resetPasswordForEmail($("email").value.trim());msg("authMsg",error?error.message:"Se o e-mail estiver cadastrado, receberá instruções.",!!error)};
+$("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
+$("openEggs").onclick=()=>{show("eggs");totals()};$("backEggs").onclick=()=>show("home");$("openHealth").onclick=()=>show("health");$("backHealth").onclick=()=>show("home");
+const tasks=["Água limpa e disponível","Bebedouros limpos e funcionando","Ração em boas condições","Comedouros limpos","Cama seca e sem placas úmidas","Ventilação e temperatura adequadas","Botas limpas e pedilúvio verificado","Observar saúde e comportamento das aves","Registrar mortalidade e produção"];
+const savedKey="avicmax_health_"+(user?.id||"guest")+"_"+iso();
+function checklist(){let key="avicmax_health_"+(user?.id||"guest")+"_"+iso(),saved=JSON.parse(localStorage.getItem(key)||"[]");$("checklist").innerHTML="";tasks.forEach((t,i)=>{let l=document.createElement("label");l.className="checkrow";let c=document.createElement("input");c.type="checkbox";c.checked=saved.includes(i);c.onchange=()=>{let a=JSON.parse(localStorage.getItem(key)||"[]");a=c.checked?[...new Set([...a,i])]:a.filter(n=>n!==i);localStorage.setItem(key,JSON.stringify(a));msg("checkMsg",a.length+" de 9 concluídos. Salvo neste aparelho.")};let s=document.createElement("span");s.textContent=t;l.append(c,s);$("checklist").append(l)});msg("checkMsg",saved.length+" de 9 concluídos. Salvo neste aparelho.")}checklist();
+$("saveProduction").onclick=async()=>{
+const date=$("prodDate").value,good=Number($("goodEggs").value),bad=Number($("badEggs").value),feed=Number($("feedKg").value),mort=Number($("mortality").value);
+if(!date||!Number.isInteger(good)||good<0||!Number.isInteger(bad)||bad<0||feed<0||mort<0){msg("eggMsg","Preencha data e quantidades válidas.",true);return}
+const lotId=Number($("lotSelect").value);if(!lotId){msg("eggMsg","Selecione um lote.",true);return}
+await updateCloud(next=>{next.registrosDiarios=Array.isArray(next.registrosDiarios)?next.registrosDiarios:[];next.registrosDiarios.push({id:Date.now(),data:date,loteId,ovosBons:good,ovosDefeito:bad,racaoKg:feed,mortalidade:mort,obs:$("prodNotes").value.trim()})});
+if(!$("eggMsg").classList.contains("error")){$("goodEggs").value="";$("badEggs").value="";$("feedKg").value="";$("mortality").value="0";$("prodNotes").value="";totals();}
+};
+$("saveSale").onclick=async()=>{
+const date=$("saleDate").value,qty=Number($("saleQty").value),unit=Number($("saleUnit").value),price=Number($("salePrice").value),clientId=Number($("clientSelect").value);
+if(!date||!Number.isInteger(qty)||qty<1||!Number.isFinite(price)||price<0||!clientId){msg("eggMsg","Preencha os dados da venda corretamente.",true);return}
+const totalOvos=qty*unit,available=Number($("availableTotal").textContent);
+if(totalOvos>available){msg("eggMsg",`Saldo estimado insuficiente: ${available} ovos disponíveis.`,true);return}
+await updateCloud(next=>{next.vendas=Array.isArray(next.vendas)?next.vendas:[];next.vendas.push({id:Date.now(),qtd:qty,data:date,pgto:$("salePayment").value,status:$("salePayment").value==="A Prazo / Fiado"?"pendente":"pago",unidade:"cartela",clienteId,precoUnit:price,totalOvos,valorTotal:qty*price})});
+if(!$("eggMsg").classList.contains("error")){$("saleQty").value="1";totals();}
+};
+db.auth.getSession().then(({data})=>{if(data.session)load(data.session.user)});
 })();
-</script>
-</body>
-</html>
+</script></body></html>
