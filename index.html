@@ -7,25 +7,35 @@
 <title>AVICMAX AgroTech</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--green:#123b2d;--green2:#1e5a43;--gold:#e6bd62;--bg:#f3f6f4;--ink:#17231d;--muted:#64736b;--white:#fff;--line:#e1e9e4}
+:root{--green:#123b2d;--green2:#1e5a43;--gold:#e6bd62;--bg:#f3f6f4;--ink:#17231d;--muted:#64736b;--white:#fff;--line:#e1e9e4;--red:#a3342c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(135deg,var(--green),#205c43);color:#fff;padding:25px 18px 30px;border-radius:0 0 24px 24px}
+header{background:linear-gradient(135deg,#0d2d23,#205c43);color:#fff;padding:25px 18px 30px;border-radius:0 0 24px 24px}
 .brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border-radius:15px;background:var(--gold);color:var(--green);display:grid;place-items:center;font-weight:900;font-size:25px}
 h1{font-size:23px;letter-spacing:1px;margin:0}header p{margin:5px 0 0;color:#dce9e1;font-size:13px}
-main{max-width:760px;margin:-12px auto 40px;padding:0 14px}
+main{max-width:850px;margin:-12px auto 40px;padding:0 14px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 5px 20px #153c2b0b}
-h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
 label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
-input{width:100%;padding:13px;border:1px solid #cfdad3;border-radius:11px;font-size:16px;background:#fff}
-button{border:0;border-radius:11px;padding:13px 15px;font-size:15px;font-weight:700;cursor:pointer}
-.primary{background:var(--green2);color:white;width:100%;margin-top:14px}.secondary{background:#edf4ef;color:var(--green);width:100%;margin-top:9px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cfdad3;border-radius:11px;font-size:15px;background:#fff;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+button{border:0;border-radius:11px;padding:13px 15px;font-size:14px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}.primary{background:var(--green2);color:white;width:100%;margin-top:14px}.secondary{background:#edf4ef;color:var(--green);width:100%;margin-top:9px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions button{margin:0}
 .hidden{display:none!important}.status{padding:11px 12px;border-radius:10px;background:#edf4ef;color:var(--green);font-size:13px;margin-top:12px;white-space:pre-wrap}
 .error{background:#fff0ef;color:#9d2e27}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .tile{padding:14px;background:#f5f8f6;border:1px solid var(--line);border-radius:13px}.tile strong{display:block;font-size:20px;color:var(--green)}.tile span{font-size:12px;color:var(--muted)}
 .farm{padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:9px}.farm strong{display:block}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.module{background:#f5f8f6;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--ink);min-height:105px}
+.module .emoji{font-size:24px;display:block;margin-bottom:7px}.module small{display:block;color:var(--muted);font-weight:400;line-height:1.35;margin-top:4px}
+.back{width:auto;margin:0 0 12px;background:#edf4ef;color:var(--green)}
+.checkrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.checkrow input{width:19px;height:19px;margin:1px 0 0;flex:0 0 auto}
+.note{border-left:4px solid var(--gold);background:#fff9e9;padding:12px;border-radius:8px;font-size:13px;line-height:1.5}
+.danger{border-left-color:var(--red);background:#fff3f1}
+.smallbtn{padding:9px 11px;font-size:13px;margin-top:8px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 25px}
-@media(min-width:600px){.tiles{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:600px){.tiles{grid-template-columns:repeat(4,1fr)}.module-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -47,7 +57,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 25p
 <section id="dashboard" class="hidden">
 <div class="panel">
 <div class="topline"><div><h2>Olá! Bem-vindo à AVICMAX</h2><div id="userEmail" class="muted"></div></div><button id="logoutBtn" class="secondary" style="width:auto;margin:0">Sair</button></div>
-<p class="muted">Esta primeira versão conecta sua conta e consulta os registros existentes sem modificá-los.</p>
+<p class="muted">Seus registros existentes são consultados sem alterações. O módulo de biossegurança abaixo salva os checklists somente neste aparelho nesta versão.</p>
 <div class="tiles">
 <div class="tile"><strong id="farmCount">—</strong><span>Granjas encontradas</span></div>
 <div class="tile"><strong id="recordStatus">—</strong><span>Dados na nuvem</span></div>
@@ -57,10 +67,59 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 25p
 <div id="dataMsg" class="status">Consultando seus dados...</div>
 </div>
 <div class="panel"><h2>Suas granjas</h2><div id="farmsList" class="muted">Carregando...</div></div>
-<div class="panel"><h2>Próxima etapa</h2><p class="muted">Depois de confirmar que a AVICMAX está lendo os dados certos, vamos montar os módulos de lotes, produção, manejo, vendas, clientes, despesas e estoque, preservando o formato atual do banco.</p></div>
+
+<div id="homeModules" class="panel">
+<h2>Gestão da granja</h2>
+<p class="muted">Acesse o módulo de prevenção sanitária e acompanhe a rotina de cuidados das aves.</p>
+<button id="openHealth" class="module" style="width:100%;background:linear-gradient(120deg,#edf5ef,#f8f5e9);">
+<span class="emoji">🐔 🛡️</span><strong>Saúde e Biossegurança</strong>
+<small>Alimentação, água, cama, pedilúvio, limpeza, vacinação e inspeção diária.</small>
+</button>
+</div>
+
+<section id="health" class="hidden">
+<button id="backHome" class="back">← Voltar ao painel</button>
+<div class="panel">
+<div class="topline"><div><h2>Saúde e Biossegurança</h2><div class="muted">Rotina preventiva para proteger o lote.</div></div><span style="font-size:30px">🐔</span></div>
+<div class="note">Use este módulo como checklist de manejo. Produtos, diluições, vacinação e tratamentos devem seguir o rótulo, o programa sanitário da granja e a orientação do médico-veterinário.</div>
+</div>
+<div class="panel">
+<h2>Checklist diário</h2>
+<p class="muted">Marque os itens realizados. O registro fica salvo neste navegador e aparelho.</p>
+<div id="dailyChecklist"></div>
+<div class="topline" style="margin-top:12px"><span id="dailyProgress" class="muted">0 de 9 concluídos</span><button id="resetChecklist" class="smallbtn secondary" style="width:auto;margin:0">Limpar marcações</button></div>
+<div id="checkMsg" class="status">As marcações ainda não foram salvas hoje.</div>
+</div>
+<div class="panel">
+<h2>Guias de cuidados</h2>
+<div class="module-grid">
+<button class="module guide" data-guide="feed"><span class="emoji">🌽</span><strong>Alimentação</strong><small>Ração e armazenamento</small></button>
+<button class="module guide" data-guide="water"><span class="emoji">💧</span><strong>Água</strong><small>Qualidade e bebedouros</small></button>
+<button class="module guide" data-guide="litter"><span class="emoji">🌾</span><strong>Cama do aviário</strong><small>Umidade e manejo</small></button>
+<button class="module guide" data-guide="clean"><span class="emoji">🧽</span><strong>Limpeza</strong><small>Higienização e desinfecção</small></button>
+<button class="module guide" data-guide="boots"><span class="emoji">🥾</span><strong>Pés e pedilúvio</strong><small>Controle de entrada</small></button>
+<button class="module guide" data-guide="health"><span class="emoji">🩺</span><strong>Saúde das aves</strong><small>Sinais de alerta</small></button>
+<button class="module guide" data-guide="vaccines"><span class="emoji">💉</span><strong>Vacinação</strong><small>Calendário sanitário</small></button>
+<button class="module guide" data-guide="schedule"><span class="emoji">📅</span><strong>Rotina e prazos</strong><small>Frequência de inspeções</small></button>
+</div>
+</div>
+<div class="panel" id="guidePanel">
+<h2 id="guideTitle">Selecione um guia</h2><div id="guideBody" class="muted">Toque em uma das áreas acima para consultar as orientações.</div>
+</div>
+<div class="panel">
+<h2>Registro de ocorrência</h2>
+<p class="muted">Anote alterações observadas no lote para acompanhar e apresentar ao responsável técnico.</p>
+<label for="occurrenceType">Tipo de ocorrência</label>
+<select id="occurrenceType"><option>Suspeita de doença</option><option>Queda no consumo de água</option><option>Queda no consumo de ração</option><option>Aumento de mortalidade</option><option>Problema na cama</option><option>Falha de limpeza ou biossegurança</option><option>Outro</option></select>
+<label for="occurrenceNotes">Descrição</label><textarea id="occurrenceNotes" placeholder="Descreva o que observou, quantidade de aves afetadas e horário..."></textarea>
+<button id="saveOccurrence" class="primary">Salvar ocorrência neste aparelho</button>
+<div id="occurrenceMsg" class="status hidden"></div>
+<div id="occurrenceList" class="muted" style="margin-top:12px"></div>
+</div>
+</section>
 </section>
 </main>
-<footer>AVICMAX AgroTech · Protótipo inicial</footer>
+<footer>AVICMAX AgroTech · Gestão e prevenção sanitária</footer>
 <script>
 (() => {
  const SUPABASE_URL = "https://qzfetgnvnnoibesdfwmc.supabase.co";
@@ -68,11 +127,56 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 25p
  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
  const $ = id => document.getElementById(id);
  const showMsg = (el, msg, error=false) => { el.textContent=msg; el.classList.remove("hidden","error"); if(error) el.classList.add("error"); };
- const setBusy = (busy) => ["loginBtn","signupBtn","resetBtn"].forEach(id=>$(id).disabled=busy);
+ const setBusy = busy => ["loginBtn","signupBtn","resetBtn"].forEach(id=>$(id).disabled=busy);
+ let activeUserKey = "guest";
+ const todayKey = () => new Date().toLocaleDateString("en-CA");
+ const storageKey = suffix => "avicmax_"+activeUserKey+"_"+suffix;
+ const dailyTasks = [
+  "Conferir se todas as aves têm água limpa e disponível.",
+  "Verificar funcionamento e limpeza dos bebedouros.",
+  "Conferir ração, cheiro, aparência e armazenamento.",
+  "Verificar comedouros e evitar desperdício/contaminação.",
+  "Inspecionar a cama e retirar pontos molhados ou empastados.",
+  "Conferir ventilação, temperatura e condições do galpão.",
+  "Limpar a sujeira das botas e verificar o pedilúvio.",
+  "Observar comportamento, apetite, respiração e aparência das aves.",
+  "Registrar mortalidade, produção e qualquer alteração."
+ ];
+ const guides = {
+ feed:["Alimentação","<p><b>Todos os dias:</b> confira a aparência e o cheiro da ração, a disponibilidade nos comedouros e sinais de mofo, umidade ou pragas.</p><ul><li>Armazene em local seco, ventilado, protegido de roedores e aves silvestres.</li><li>Use primeiro os lotes mais antigos, respeitando validade e identificação.</li><li>Não ofereça ração mofada, úmida ou com odor alterado.</li><li>Acompanhe consumo por lote; queda repentina pode indicar problema de água, ambiente ou saúde.</li></ul>"],
+ water:["Água","<p><b>Todos os dias:</b> confira disponibilidade, aspecto, cheiro, vazamentos e funcionamento dos bebedouros.</p><ul><li>Limpe bebedouros e reservatórios conforme a rotina definida e sempre que houver sujeira ou biofilme.</li><li>Mantenha caixas e reservatórios tampados.</li><li>Faça análise da qualidade da água periodicamente, conforme orientação técnica e realidade local.</li><li>Não misture produtos na água sem orientação técnica e compatibilidade confirmada.</li></ul>"],
+ litter:["Cama do aviário","<p><b>Inspeção diária:</b> caminhe pelo galpão e procure pontos úmidos, empastados, com crostas ou odor forte de amônia.</p><ul><li>Retire e substitua os pontos molhados e empastados; investigue vazamentos e problemas de ventilação.</li><li>Mantenha a cama solta e seca, com material apropriado e profundidade adequada ao sistema.</li><li>Evite jogar desinfetante ou solução de pedilúvio sobre a cama com as aves presentes.</li><li>A troca total e eventual reutilização dependem do sistema, avaliação sanitária e orientação do responsável técnico; não existe prazo único para todos os aviários.</li></ul>"],
+ clean:["Limpeza e desinfecção","<p><b>Ordem correta:</b> retirar aves quando aplicável, remover cama e matéria orgânica, lavar, enxaguar quando indicado, deixar secar e só então desinfetar conforme o rótulo.</p><ul><li>A matéria orgânica reduz a ação de muitos desinfetantes.</li><li>Respeite concentração, tempo de contato, temperatura e necessidade de enxágue indicados pelo fabricante.</li><li>Use somente produto autorizado/indicado para instalações avícolas e para a finalidade pretendida.</li><li>Nunca misture produtos químicos. Respeite proteção individual, ventilação e período de reentrada.</li><li>Faça limpeza completa entre lotes e registre data, produto, diluição e responsável.</li></ul>"],
+ boots:["Higiene dos pés e pedilúvio","<p>Calçados podem transportar agentes infecciosos entre áreas e galpões. Adote botas exclusivas para cada unidade ou setor.</p><ol><li>Retire barro, fezes e sujeira visível da bota antes da desinfecção.</li><li>Use pedilúvio limpo, na concentração e pelo tempo de contato indicados no rótulo.</li><li>Troque a solução quando estiver suja, diluída ou fora das condições do fabricante; registre a troca.</li><li>Controle visitantes, restrinja acesso e mantenha roupa e calçado de uso exclusivo.</li></ol><div class='note danger'>Não existe intervalo universal para trocar a solução: siga o rótulo e troque antes se houver contaminação. Não despeje a solução usada na cama ou perto das aves.</div>"],
+ health:["Saúde e observação das aves","<p>Observe diariamente o lote e compare com o comportamento habitual.</p><ul><li>Fique atento a apatia, isolamento, falta de apetite, queda de postura, diarreia, tosse, espirros, dificuldade respiratória ou aumento de mortalidade.</li><li>Registre data, lote, quantidade de aves afetadas e sinais observados.</li><li>Separe o manejo de aves doentes conforme orientação veterinária e reforce a biossegurança.</li><li>Procure imediatamente um médico-veterinário diante de mortalidade incomum, sinais graves ou suspeita de doença contagiosa.</li></ul><div class='note danger'>Não medique nem use antibióticos por conta própria. Suspeitas de doenças de notificação obrigatória devem ser comunicadas ao Serviço Veterinário Oficial.</div>"],
+ vaccines:["Vacinação e calendário sanitário","<p>O programa vacinal deve ser elaborado para a região, sistema de criação, origem das aves e riscos sanitários, sob orientação de médico-veterinário.</p><ul><li>Registre vacina, fabricante, lote, validade, data, dose, via de aplicação e responsável.</li><li>Respeite conservação, transporte, preparo e uso após abertura conforme bula.</li><li>Não copie calendário de outra granja sem avaliação técnica.</li><li>Registre reforços e mantenha comprovantes.</li></ul>"],
+ schedule:["Frequências de inspeção e prazos","<ul><li><b>Diariamente:</b> água, ração, aves, cama, ventilação, mortalidade e pedilúvio.</li><li><b>Conforme necessidade e rotina:</b> limpeza de bebedouros/comedouros, retirada de cama molhada e reposição da solução do pedilúvio quando suja ou fora da especificação.</li><li><b>Periodicamente:</b> análise da água, revisão de instalações, controle de pragas e avaliação do programa sanitário.</li><li><b>Entre lotes:</b> limpeza e desinfecção completas, secagem e vazio sanitário conforme orientação técnica.</li></ul><div class='note'>Os prazos exatos variam conforme o produto, o tipo de instalação, a pressão de infecção e o sistema de produção. Registre a rotina definida pelo responsável técnico.</div>"]
+ };
+ function renderChecklist(){
+  const saved = JSON.parse(localStorage.getItem(storageKey("daily_"+todayKey()))||"[]");
+  $("dailyChecklist").innerHTML="";
+  dailyTasks.forEach((task,i)=>{
+   const row=document.createElement("label");row.className="checkrow";
+   const cb=document.createElement("input");cb.type="checkbox";cb.checked=saved.includes(i);
+   cb.addEventListener("change",()=>{let current=JSON.parse(localStorage.getItem(storageKey("daily_"+todayKey()))||"[]");current=cb.checked?[...new Set([...current,i])]:current.filter(x=>x!==i);localStorage.setItem(storageKey("daily_"+todayKey()),JSON.stringify(current));updateProgress(current);});
+   const span=document.createElement("span");span.textContent=task;row.append(cb,span);$("dailyChecklist").append(row);
+  });
+  updateProgress(saved);
+ }
+ function updateProgress(saved){$("dailyProgress").textContent=saved.length+" de "+dailyTasks.length+" concluídos hoje";showMsg($("checkMsg"),saved.length===dailyTasks.length?"Checklist diário concluído.":"Progresso salvo neste aparelho.");}
+ function showGuide(key){const g=guides[key];if(!g)return;$("guideTitle").textContent=g[0];$("guideBody").innerHTML=g[1];$("guidePanel").scrollIntoView({behavior:"smooth",block:"start"});}
+ function renderOccurrences(){
+  const arr=JSON.parse(localStorage.getItem(storageKey("occurrences"))||"[]");
+  $("occurrenceList").innerHTML="";
+  if(!arr.length){$("occurrenceList").textContent="Nenhuma ocorrência registrada neste aparelho.";return;}
+  arr.slice().reverse().forEach(item=>{const div=document.createElement("div");div.className="farm";const strong=document.createElement("strong");strong.textContent=item.type;const p=document.createElement("div");p.className="muted";p.textContent=item.date+" · "+item.notes;div.append(strong,p);$("occurrenceList").append(div);});
+ }
  async function showDashboard(user){
+   activeUserKey = (user.id||"user").replace(/[^a-zA-Z0-9_-]/g,"");
    $("auth").classList.add("hidden"); $("dashboard").classList.remove("hidden");
    $("userEmail").textContent=user.email || "Conta conectada";
    await loadExistingData(user);
+   renderChecklist();renderOccurrences();
  }
  async function loadExistingData(user){
    $("farmCount").textContent="—"; $("recordStatus").textContent="—";
@@ -81,8 +185,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 25p
    const {data: farms, error} = await client.from("farms").select("id,nome,created_at").eq("owner_id",user.id).order("created_at",{ascending:true});
    if(error){
      $("farmsList").textContent="Não foi possível consultar as granjas: "+error.message;
-     showMsg($("dataMsg"),"A conta entrou, mas a leitura da tabela farms precisa ser conferida nas permissões ou colunas: "+error.message,true);
-     return;
+     showMsg($("dataMsg"),"A conta entrou, mas a leitura da tabela farms precisa ser conferida nas permissões ou colunas: "+error.message,true);return;
    }
    $("farmCount").textContent=String(farms.length);
    if(!farms.length){$("farmsList").textContent="Nenhuma granja vinculada a esta conta."; $("recordStatus").textContent="Sem registros"; return;}
@@ -94,8 +197,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 25p
      const id=document.createElement("div");id.className="muted";id.textContent="Identificação: "+farm.id;
      card.append(name,id);$("farmsList").append(card);
      const {data: rows,error: dataError}=await client.from("farm_data").select("farm_id,updated_at,data").eq("farm_id",farm.id);
-     if(dataError){errors.push(dataError.message);continue;}
-     totalRows += (rows||[]).length;
+     if(dataError){errors.push(dataError.message);continue;} totalRows += (rows||[]).length;
    }
    $("recordStatus").textContent=errors.length ? "Verificar" : (totalRows ? "Encontrados" : "Vazio");
    showMsg($("dataMsg"),errors.length
@@ -124,6 +226,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 25p
    showMsg($("authMsg"),error?error.message:"Se o e-mail estiver cadastrado, você receberá as instruções de recuperação.",!!error);
  });
  $("logoutBtn").addEventListener("click",async()=>{await client.auth.signOut();$("dashboard").classList.add("hidden");$("auth").classList.remove("hidden");});
+ $("openHealth").addEventListener("click",()=>{$("homeModules").classList.add("hidden");$("health").classList.remove("hidden");renderChecklist();renderOccurrences();});
+ $("backHome").addEventListener("click",()=>{$("health").classList.add("hidden");$("homeModules").classList.remove("hidden");});
+ document.querySelectorAll(".guide").forEach(btn=>btn.addEventListener("click",()=>showGuide(btn.dataset.guide)));
+ $("resetChecklist").addEventListener("click",()=>{if(confirm("Deseja limpar as marcações do checklist de hoje?")){localStorage.removeItem(storageKey("daily_"+todayKey()));renderChecklist();}});
+ $("saveOccurrence").addEventListener("click",()=>{
+  const notes=$("occurrenceNotes").value.trim();if(!notes){showMsg($("occurrenceMsg"),"Descreva a ocorrência antes de salvar.",true);return;}
+  const arr=JSON.parse(localStorage.getItem(storageKey("occurrences"))||"[]");
+  arr.push({type:$("occurrenceType").value,notes,date:new Date().toLocaleString("pt-BR")});
+  localStorage.setItem(storageKey("occurrences"),JSON.stringify(arr));$("occurrenceNotes").value="";
+  showMsg($("occurrenceMsg"),"Ocorrência salva neste aparelho.");renderOccurrences();
+ });
  client.auth.getSession().then(({data})=>{if(data.session)showDashboard(data.session.user);});
  client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){$("dashboard").classList.add("hidden");$("auth").classList.remove("hidden");}});
 })();
