@@ -6,7 +6,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--g:#123b2d;--g2:#1e5a43;--gold:#e6bd62;--bg:#f3f6f4;--ink:#17231d;--muted:#64736b;--line:#e1e9e4}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,Arial}header{background:linear-gradient(135deg,#0d2d23,#205c43);color:white;padding:24px 18px;border-radius:0 0 22px 22px}.brand{display:flex;gap:12px;align-items:center}.mark{background:var(--gold);color:var(--g);border-radius:14px;padding:9px 15px;font-size:24px;font-weight:900}h1{font-size:23px;margin:0}header p{margin:4px 0;color:#dce9e1;font-size:13px}main{max-width:900px;margin:-10px auto 30px;padding:0 13px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin:13px 0;box-shadow:0 5px 20px #153c2b0b}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.5}label{display:block;font-size:13px;font-weight:650;margin:11px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cfdad3;border-radius:10px;font-size:15px;background:white}textarea{min-height:65px}button{border:0;border-radius:10px;padding:12px 14px;font-weight:700;font-size:14px;cursor:pointer}.primary{background:var(--g2);color:white;width:100%;margin-top:12px}.secondary{background:#edf4ef;color:var(--g);width:100%;margin-top:8px}.actions,.tiles,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.actions button{margin:0}.tile,.stat{background:#f5f8f6;border:1px solid var(--line);border-radius:12px;padding:12px}.tile strong,.stat strong{display:block;font-size:21px;color:var(--g)}.tile span,.stat span{font-size:12px;color:var(--muted)}.module{background:#f5f8f6;border:1px solid var(--line);border-radius:13px;padding:15px;text-align:left;min-height:100px;color:var(--ink);width:100%}.module b{display:block;margin-top:5px}.module small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.emoji{font-size:23px}.hidden{display:none!important}.status{background:#edf4ef;color:var(--g);padding:11px;border-radius:9px;font-size:13px;margin-top:10px;white-space:pre-wrap}.error{background:#fff0ef;color:#9d2e27}.farm{padding:11px;border:1px solid var(--line);border-radius:11px;margin-top:8px}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}.back{background:#edf4ef;color:var(--g);margin-bottom:8px}.checkrow{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.checkrow input{width:19px;margin-top:2px}.note{background:#fff9e9;border-left:4px solid var(--gold);padding:11px;border-radius:8px;font-size:13px;line-height:1.5}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,Arial}header{background:linear-gradient(135deg,#0d2d23,#205c43);color:white;padding:24px 18px;border-radius:0 0 22px 22px}.brand{display:flex;gap:12px;align-items:center}.mark{background:var(--gold);color:var(--g);border-radius:14px;padding:9px 15px;font-size:24px;font-weight:900}h1{font-size:23px;margin:0}header p{margin:4px 0;color:#dce9e1;font-size:13px}main{max-width:900px;margin:-10px auto 30px;padding:0 13px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin:13px 0;box-shadow:0 5px 20px #153c2b0b}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.5}label{display:block;font-size:13px;font-weight:650;margin:11px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cfdad3;border-radius:10px;font-size:15px;background:white}textarea{min-height:65px}button{border:0;border-radius:10px;padding:12px 14px;font-weight:700;font-size:14px;cursor:pointer}.primary{background:var(--g2);color:white;width:100%;margin-top:12px}.secondary{background:#edf4ef;color:var(--g);width:100%;margin-top:8px}.danger{background:#a8322a;color:#fff;width:100%;margin-top:10px}.actions,.tiles,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.actions button{margin:0}.tile,.stat{background:#f5f8f6;border:1px solid var(--line);border-radius:12px;padding:12px}.tile strong,.stat strong{display:block;font-size:21px;color:var(--g)}.tile span,.stat span{font-size:12px;color:var(--muted)}.module{background:#f5f8f6;border:1px solid var(--line);border-radius:13px;padding:15px;text-align:left;min-height:100px;color:var(--ink);width:100%}.module b{display:block;margin-top:5px}.module small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.emoji{font-size:23px}.hidden{display:none!important}.status{background:#edf4ef;color:var(--g);padding:11px;border-radius:9px;font-size:13px;margin-top:10px;white-space:pre-wrap}.error{background:#fff0ef;color:#9d2e27}.farm{padding:11px;border:1px solid var(--line);border-radius:11px;margin-top:8px}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}.back{background:#edf4ef;color:var(--g);margin-bottom:8px}.checkrow{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.checkrow input{width:19px;margin-top:2px}.note{background:#fff9e9;border-left:4px solid var(--gold);padding:11px;border-radius:8px;font-size:13px;line-height:1.5}.small{font-size:12px;color:var(--muted)}.bird-actions{display:flex;gap:7px;margin-top:8px}.bird-actions button{flex:1;padding:9px}.danger-small{background:#fff0ef;color:#9d2e27}
 @media(min-width:650px){.tiles{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
 </style></head>
 <body>
@@ -23,10 +23,12 @@
 <div class="panel"><h2>Suas granjas</h2><div id="farmList" class="muted"></div></div>
 <div id="home" class="panel"><h2>Gestão da granja</h2><div class="grid">
 <button class="module" id="openEggs"><span class="emoji">🥚</span><b>Produção e Gestão de Ovos</b><small>Coleta, classificação, estoque, vendas e indicadores.</small></button>
-<button class="module" id="openHealth"><span class="emoji">🐔 🛡️</span><b>Saúde e Biossegurança</b><small>Alimentação, água, cama, limpeza e prevenção.</small></button></div></div>
+<button class="module" id="openBirds"><span class="emoji">🐔</span><b>Cadastro das Galinhas</b><small>Identificação, nome, raça e situação das aves.</small></button>
+<button class="module" id="openHealth"><span class="emoji">🛡️</span><b>Saúde e Biossegurança</b><small>Alimentação, água, cama, limpeza e prevenção.</small></button></div></div>
 <section id="eggs" class="hidden"><button class="back" id="backEggs">← Voltar ao painel</button>
-<div class="panel"><h2>🥚 Produção e Gestão de Ovos</h2><p class="muted">Os registros novos são adicionados ao JSON já existente em farm_data. As demais informações são preservadas.</p><div class="tiles">
-<div class="stat"><strong id="goodTotal">—</strong><span>Ovos bons registrados</span></div><div class="stat"><strong id="badTotal">—</strong><span>Ovos com defeito</span></div><div class="stat"><strong id="soldTotal">—</strong><span>Ovos vendidos</span></div><div class="stat"><strong id="availableTotal">—</strong><span>Saldo estimado</span></div></div><div id="eggMsg" class="status">Carregando produção...</div></div>
+<div class="panel"><h2>🥚 Produção e Gestão de Ovos</h2><p class="muted">Os registros são salvos na nuvem. O botão de limpeza apaga estoque, produção e vendas, mas preserva granjas, clientes, lotes e galinhas.</p><div class="tiles">
+<div class="stat"><strong id="goodTotal">—</strong><span>Ovos bons registrados</span></div><div class="stat"><strong id="badTotal">—</strong><span>Ovos com defeito</span></div><div class="stat"><strong id="soldTotal">—</strong><span>Ovos vendidos</span></div><div class="stat"><strong id="availableTotal">—</strong><span>Saldo estimado</span></div></div><div id="eggMsg" class="status">Carregando produção...</div>
+<button id="resetEggs" class="danger">ZERAR OVOS, PRODUÇÃO E VENDAS</button><div class="small">Esta ação é definitiva e pede confirmação. Os cadastros de galinhas, granjas, clientes e lotes serão mantidos.</div></div>
 <div class="panel"><h2>Registrar coleta e produção diária</h2>
 <label>Data da coleta</label><input id="prodDate" type="date">
 <label>Lote</label><select id="lotSelect"></select>
@@ -41,6 +43,15 @@
 <div class="panel"><h2>Histórico de produção</h2><div id="productionHistory" class="muted"></div></div>
 <div class="panel"><h2>Histórico de vendas</h2><div id="salesHistory" class="muted"></div></div>
 </section>
+<section id="birds" class="hidden"><button class="back" id="backBirds">← Voltar ao painel</button>
+<div class="panel"><h2>🐔 Cadastro das galinhas</h2><p class="muted">Cadastre cada ave para visualizar seu nome e identificação. Os dados ficam na nuvem, junto aos dados desta granja.</p>
+<input id="birdId" type="hidden">
+<label>Número de identificação</label><input id="birdNumber" placeholder="Ex.: 001">
+<label>Nome da galinha</label><input id="birdName" placeholder="Ex.: Pintadinha">
+<div class="grid"><div><label>Raça</label><input id="birdBreed" placeholder="Ex.: Isa Brown, Embrapa 051"></div><div><label>Data de nascimento/entrada</label><input id="birdDate" type="date"></div></div>
+<label>Situação</label><select id="birdStatus"><option value="ativa">Ativa</option><option value="descartada">Descartada</option></select>
+<button id="saveBird" class="primary">Salvar galinha</button><button id="cancelBirdEdit" class="secondary hidden">Cancelar edição</button><div id="birdMsg" class="status">Nenhuma alteração realizada.</div></div>
+<div class="panel"><div class="topline"><h2>Lista de galinhas</h2><strong id="birdCount">0</strong></div><div id="birdList" class="muted">Nenhuma galinha cadastrada.</div></div></section>
 <section id="health" class="hidden"><button class="back" id="backHealth">← Voltar ao painel</button><div class="panel"><h2>Saúde e Biossegurança</h2><div class="note">Checklist local deste aparelho. Produtos, diluições, vacinação e tratamentos devem seguir o rótulo e a orientação veterinária.</div><h3 style="margin-top:14px">Checklist diário</h3><div id="checklist"></div><div id="checkMsg" class="status">As marcações ficam salvas neste aparelho.</div></div>
 <div class="panel"><h2>Cuidados essenciais</h2><h3>Alimentação e água</h3><p class="muted">Confira diariamente qualidade, cheiro, armazenamento e disponibilidade de ração e água. Mantenha reservatórios tampados e bebedouros limpos.</p><h3>Cama do aviário</h3><p class="muted">Inspecione diariamente, retire pontos molhados e investigue vazamentos e ventilação inadequada.</p><h3>Limpeza e desinfecção</h3><p class="muted">Remova matéria orgânica antes de desinfetar. Siga diluição, tempo de contato e proteção indicados no rótulo. Nunca misture produtos.</p><h3>Pés e pedilúvio</h3><p class="muted">Retire sujeira das botas antes da desinfecção, use calçados exclusivos e troque a solução quando suja ou fora da especificação do fabricante.</p><h3>Saúde e vacinação</h3><p class="muted">Observe apetite, comportamento, respiração, postura e mortalidade. Programa vacinal e tratamentos devem ser definidos por médico-veterinário.</p></div></section>
 </section></main><footer>AVICMAX AgroTech · Gestão e prevenção sanitária</footer>
@@ -51,7 +62,7 @@ const $=id=>document.getElementById(id);let user=null,farm=null,record=null,appD
 const msg=(id,s,err=false)=>{$(id).textContent=s;$(id).className="status"+(err?" error":"");};
 const iso=()=>new Date().toISOString().slice(0,10);
 $("prodDate").value=iso();$("saleDate").value=iso();
-function show(section){["home","eggs","health"].forEach(x=>$(x).classList.toggle("hidden",x!==section));}
+function show(section){["home","eggs","birds","health"].forEach(x=>$(x).classList.toggle("hidden",x!==section));}
 function arr(k){return Array.isArray(appData?.[k])?appData[k]:[]}
 function totals(){
 const good=arr("registrosDiarios").reduce((s,x)=>s+(Number(x.ovosBons)||0),0);
@@ -64,30 +75,57 @@ $("salesHistory").innerHTML="";arr("vendas").slice().sort((a,b)=>(b.data||"").lo
 function fillSelectors(){
 $("lotSelect").innerHTML="";arr("lotes").forEach(l=>{let o=document.createElement("option");o.value=l.id;o.textContent=l.nome||("Lote "+l.id);$("lotSelect").append(o)});
 $("clientSelect").innerHTML="";arr("clientes").forEach(c=>{let o=document.createElement("option");o.value=c.id;o.textContent=c.nome;$("clientSelect").append(o)});
-$("clientSelect").addEventListener("change",setClientPrice);setClientPrice();
+$("clientSelect").onchange=setClientPrice;setClientPrice();
 }
 function setClientPrice(){let c=arr("clientes").find(x=>String(x.id)===$("clientSelect").value);if(c&&c.precoPadrao!=null)$("salePrice").value=c.precoPadrao;}
-async function persistData(){
-if(locked)throw new Error("Aguarde a operação anterior.");locked=true;
-try{
-const {data:rows,error:rerr}=await db.from("farm_data").select("farm_id,data").eq("farm_id",farm.id);
-if(rerr)throw rerr;if(!rows||rows.length!==1)throw new Error("Não foi possível confirmar um único registro farm_data para esta granja. Nenhum dado foi alterado.");
-const latest=rows[0].data||{};const merged={...latest};
-for(const key of ["lotes","vendas","estoque","manejos","clientes","despesas","registrosDiarios"])if(Array.isArray(latest[key]))merged[key]=latest[key];
-const {error}=await db.from("farm_data").update({data:merged}).eq("farm_id",farm.id);
-if(error)throw error;appData=merged;
-}finally{locked=false;}
-}
-async function updateCloud(mutator){
-if(locked)return;locked=true;
+async function updateCloud(mutator,successMessage="Dados salvos na nuvem."){
+if(locked)return false;locked=true;
 try{
 const {data:rows,error}=await db.from("farm_data").select("farm_id,data").eq("farm_id",farm.id);
 if(error)throw error;if(!rows||rows.length!==1)throw new Error("Não foi possível confirmar um único registro de dados. Nenhuma alteração foi feita.");
 const latest=rows[0].data||{};const next={...latest};mutator(next);
 const {error:saveErr}=await db.from("farm_data").update({data:next}).eq("farm_id",farm.id);
-if(saveErr)throw saveErr;appData=next;totals();msg("eggMsg","Dados salvos na nuvem. Os demais registros foram preservados.");
-}catch(e){msg("eggMsg","Não foi possível salvar: "+(e.message||e),true)}finally{locked=false;}
+if(saveErr)throw saveErr;appData=next;totals();renderBirds();msg("eggMsg",successMessage);return true;
+}catch(e){msg("eggMsg","Não foi possível salvar: "+(e.message||e),true);return false}finally{locked=false;}
 }
+function renderBirds(){
+const birds=arr("galinhas");$("birdCount").textContent=birds.length;$("birdList").innerHTML="";
+if(!birds.length){$("birdList").textContent="Nenhuma galinha cadastrada. Use o formulário acima para adicionar a primeira.";return}
+birds.slice().sort((a,b)=>String(a.numero||"").localeCompare(String(b.numero||""),undefined,{numeric:true})).forEach(b=>{
+const d=document.createElement("div");d.className="farm";
+const title=document.createElement("strong");title.textContent=(b.numero?"Nº "+b.numero+" · ":"")+(b.nome||"Sem nome");d.append(title);
+const info=document.createElement("div");info.className="muted";info.textContent=[b.raca||"Raça não informada",b.data||"Data não informada",b.situacao==="descartada"?"Descartada":"Ativa"].join(" · ");d.append(info);
+const actions=document.createElement("div");actions.className="bird-actions";
+const edit=document.createElement("button");edit.className="secondary";edit.textContent="Editar";edit.onclick=()=>editBird(b);actions.append(edit);
+const del=document.createElement("button");del.className="danger-small";del.textContent="Excluir";del.onclick=()=>deleteBird(b.id);actions.append(del);d.append(actions);$("birdList").append(d);
+});
+}
+function clearBirdForm(){["birdId","birdNumber","birdName","birdBreed","birdDate"].forEach(id=>$(id).value="");$("birdStatus").value="ativa";$("cancelBirdEdit").classList.add("hidden");$("saveBird").textContent="Salvar galinha";}
+function editBird(b){$("birdId").value=b.id;$("birdNumber").value=b.numero||"";$("birdName").value=b.nome||"";$("birdBreed").value=b.raca||"";$("birdDate").value=b.data||"";$("birdStatus").value=b.situacao||"ativa";$("saveBird").textContent="Salvar alterações";$("cancelBirdEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+async function deleteBird(id){if(!confirm("Excluir esta galinha do cadastro? Esta ação não pode ser desfeita."))return;const ok=await updateCloud(next=>{next.galinhas=Array.isArray(next.galinhas)?next.galinhas:[];next.galinhas=next.galinhas.filter(x=>String(x.id)!==String(id));},"Cadastro da galinha excluído.");if(ok){clearBirdForm();msg("birdMsg","Galinha excluída.");}}
+$("saveBird").onclick=async()=>{
+const id=$("birdId").value,numero=$("birdNumber").value.trim(),nome=$("birdName").value.trim();
+if(!numero||!nome){msg("birdMsg","Informe o número de identificação e o nome da galinha.",true);return}
+const bird={id:id||String(Date.now()),numero,nome,raca:$("birdBreed").value.trim(),data:$("birdDate").value,situacao:$("birdStatus").value};
+const ok=await updateCloud(next=>{next.galinhas=Array.isArray(next.galinhas)?next.galinhas:[];const index=next.galinhas.findIndex(x=>String(x.id)===String(bird.id));if(index>=0)next.galinhas[index]=bird;else next.galinhas.push(bird);},"Cadastro de galinha salvo na nuvem.");
+if(ok){clearBirdForm();msg("birdMsg","Galinha salva com sucesso.");}
+};
+$("cancelBirdEdit").onclick=clearBirdForm;
+$("resetEggs").onclick=async()=>{
+const answer=prompt('Para confirmar a limpeza definitiva, digite ZERAR');
+if(answer!=="ZERAR"){msg("eggMsg","Limpeza cancelada. Nenhum dado foi alterado.");return}
+const ok=await updateCloud(next=>{
+next.registrosDiarios=[];
+next.vendas=[];
+if(Array.isArray(next.estoque))next.estoque=[];
+else if(typeof next.estoque==="number")next.estoque=0;
+else if(next.estoque&&typeof next.estoque==="object"){
+const zero=(obj)=>{for(const k of Object.keys(obj)){if(typeof obj[k]==="number"&&/(qtd|quant|ovo|estoque|saldo|unidade)/i.test(k))obj[k]=0;else if(obj[k]&&typeof obj[k]==="object")zero(obj[k]);}};
+zero(next.estoque);
+}else next.estoque=0;
+},"Ovos, produção, estoque e vendas foram zerados. Galinhas, granjas, clientes e lotes foram preservados.");
+if(ok){msg("eggMsg","Limpeza concluída. Estoque, produção e vendas zerados; cadastros preservados.");}
+};
 async function load(userData){
 user=userData;$("auth").classList.add("hidden");$("app").classList.remove("hidden");$("userEmail").textContent=user.email||"Conta conectada";msg("dataMsg","Consultando granjas...");
 const {data:farms,error}=await db.from("farms").select("id,nome,created_at").eq("owner_id",user.id).order("created_at",{ascending:true});
@@ -98,30 +136,31 @@ farm=farms[0];farms.forEach(f=>{let d=document.createElement("div");d.className=
 const {data:rows,error:e}=await db.from("farm_data").select("farm_id,data").eq("farm_id",farm.id);
 if(e){msg("dataMsg","Erro na leitura dos dados: "+e.message,true);return}
 if(!rows||rows.length!==1){msg("dataMsg",`Encontrados ${rows?.length||0} registros farm_data. Para evitar sobrescrever dados, o módulo de gravação ficará bloqueado até conferir a estrutura.`,true);$("cloudStatus").textContent="Verificar";return}
-record=rows[0];appData=record.data||{};$("cloudStatus").textContent="Encontrados";msg("dataMsg","Leitura concluída. Dados existentes carregados sem alterações.");fillSelectors();totals();show("home");
+record=rows[0];appData=record.data||{};$("cloudStatus").textContent="Encontrados";msg("dataMsg","Leitura concluída. Dados existentes carregados sem alterações.");fillSelectors();totals();renderBirds();show("home");
 }
 $("login").onclick=async()=>{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)msg("authMsg",error.message,true);else await load(data.user)};
 $("signup").onclick=async()=>{const {data,error}=await db.auth.signUp({email:$("email").value.trim(),password:$("password").value});if(error)msg("authMsg",error.message,true);else msg("authMsg",data.session?"Conta criada.":"Confira seu e-mail para confirmar a conta.")};
 $("reset").onclick=async()=>{const {error}=await db.auth.resetPasswordForEmail($("email").value.trim());msg("authMsg",error?error.message:"Se o e-mail estiver cadastrado, receberá instruções.",!!error)};
 $("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
-$("openEggs").onclick=()=>{show("eggs");totals()};$("backEggs").onclick=()=>show("home");$("openHealth").onclick=()=>show("health");$("backHealth").onclick=()=>show("home");
+$("openEggs").onclick=()=>{show("eggs");totals()};$("backEggs").onclick=()=>show("home");
+$("openBirds").onclick=()=>{show("birds");renderBirds()};$("backBirds").onclick=()=>show("home");
+$("openHealth").onclick=()=>show("health");$("backHealth").onclick=()=>show("home");
 const tasks=["Água limpa e disponível","Bebedouros limpos e funcionando","Ração em boas condições","Comedouros limpos","Cama seca e sem placas úmidas","Ventilação e temperatura adequadas","Botas limpas e pedilúvio verificado","Observar saúde e comportamento das aves","Registrar mortalidade e produção"];
-const savedKey="avicmax_health_"+(user?.id||"guest")+"_"+iso();
 function checklist(){let key="avicmax_health_"+(user?.id||"guest")+"_"+iso(),saved=JSON.parse(localStorage.getItem(key)||"[]");$("checklist").innerHTML="";tasks.forEach((t,i)=>{let l=document.createElement("label");l.className="checkrow";let c=document.createElement("input");c.type="checkbox";c.checked=saved.includes(i);c.onchange=()=>{let a=JSON.parse(localStorage.getItem(key)||"[]");a=c.checked?[...new Set([...a,i])]:a.filter(n=>n!==i);localStorage.setItem(key,JSON.stringify(a));msg("checkMsg",a.length+" de 9 concluídos. Salvo neste aparelho.")};let s=document.createElement("span");s.textContent=t;l.append(c,s);$("checklist").append(l)});msg("checkMsg",saved.length+" de 9 concluídos. Salvo neste aparelho.")}checklist();
 $("saveProduction").onclick=async()=>{
 const date=$("prodDate").value,good=Number($("goodEggs").value),bad=Number($("badEggs").value),feed=Number($("feedKg").value),mort=Number($("mortality").value);
 if(!date||!Number.isInteger(good)||good<0||!Number.isInteger(bad)||bad<0||feed<0||mort<0){msg("eggMsg","Preencha data e quantidades válidas.",true);return}
 const lotId=Number($("lotSelect").value);if(!lotId){msg("eggMsg","Selecione um lote.",true);return}
-await updateCloud(next=>{next.registrosDiarios=Array.isArray(next.registrosDiarios)?next.registrosDiarios:[];next.registrosDiarios.push({id:Date.now(),data:date,loteId,ovosBons:good,ovosDefeito:bad,racaoKg:feed,mortalidade:mort,obs:$("prodNotes").value.trim()})});
-if(!$("eggMsg").classList.contains("error")){$("goodEggs").value="";$("badEggs").value="";$("feedKg").value="";$("mortality").value="0";$("prodNotes").value="";totals();}
+const ok=await updateCloud(next=>{next.registrosDiarios=Array.isArray(next.registrosDiarios)?next.registrosDiarios:[];next.registrosDiarios.push({id:Date.now(),data:date,loteId,ovosBons:good,ovosDefeito:bad,racaoKg:feed,mortalidade:mort,obs:$("prodNotes").value.trim()})});
+if(ok){$("goodEggs").value="";$("badEggs").value="";$("feedKg").value="";$("mortality").value="0";$("prodNotes").value="";totals();}
 };
 $("saveSale").onclick=async()=>{
 const date=$("saleDate").value,qty=Number($("saleQty").value),unit=Number($("saleUnit").value),price=Number($("salePrice").value),clientId=Number($("clientSelect").value);
 if(!date||!Number.isInteger(qty)||qty<1||!Number.isFinite(price)||price<0||!clientId){msg("eggMsg","Preencha os dados da venda corretamente.",true);return}
 const totalOvos=qty*unit,available=Number($("availableTotal").textContent);
 if(totalOvos>available){msg("eggMsg",`Saldo estimado insuficiente: ${available} ovos disponíveis.`,true);return}
-await updateCloud(next=>{next.vendas=Array.isArray(next.vendas)?next.vendas:[];next.vendas.push({id:Date.now(),qtd:qty,data:date,pgto:$("salePayment").value,status:$("salePayment").value==="A Prazo / Fiado"?"pendente":"pago",unidade:"cartela",clienteId:clientId,precoUnit:price,totalOvos,valorTotal:qty*price})});
-if(!$("eggMsg").classList.contains("error")){$("saleQty").value="1";totals();}
+const ok=await updateCloud(next=>{next.vendas=Array.isArray(next.vendas)?next.vendas:[];next.vendas.push({id:Date.now(),qtd:qty,data:date,pgto:$("salePayment").value,status:$("salePayment").value==="A Prazo / Fiado"?"pendente":"pago",unidade:"cartela",clienteId:clientId,precoUnit:price,totalOvos,valorTotal:qty*price})});
+if(ok){$("saleQty").value="1";totals();}
 };
 db.auth.getSession().then(({data})=>{if(data.session)load(data.session.user)});
 })();
