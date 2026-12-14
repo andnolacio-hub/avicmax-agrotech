@@ -120,7 +120,7 @@ const date=$("saleDate").value,qty=Number($("saleQty").value),unit=Number($("sal
 if(!date||!Number.isInteger(qty)||qty<1||!Number.isFinite(price)||price<0||!clientId){msg("eggMsg","Preencha os dados da venda corretamente.",true);return}
 const totalOvos=qty*unit,available=Number($("availableTotal").textContent);
 if(totalOvos>available){msg("eggMsg",`Saldo estimado insuficiente: ${available} ovos disponíveis.`,true);return}
-await updateCloud(next=>{next.vendas=Array.isArray(next.vendas)?next.vendas:[];next.vendas.push({id:Date.now(),qtd:qty,data:date,pgto:$("salePayment").value,status:$("salePayment").value==="A Prazo / Fiado"?"pendente":"pago",unidade:"cartela",clienteId,precoUnit:price,totalOvos,valorTotal:qty*price})});
+await updateCloud(next=>{next.vendas=Array.isArray(next.vendas)?next.vendas:[];next.vendas.push({id:Date.now(),qtd:qty,data:date,pgto:$("salePayment").value,status:$("salePayment").value==="A Prazo / Fiado"?"pendente":"pago",unidade:"cartela",clienteId:clientId,precoUnit:price,totalOvos,valorTotal:qty*price})});
 if(!$("eggMsg").classList.contains("error")){$("saleQty").value="1";totals();}
 };
 db.auth.getSession().then(({data})=>{if(data.session)load(data.session.user)});
